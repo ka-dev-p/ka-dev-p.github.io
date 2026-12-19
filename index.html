@@ -106,15 +106,21 @@
   .mock-label { font-size: 11px; color: var(--sub); text-align: right; margin-top: 8px; }
 
   /* hero */
-  .hero { padding: 48px 0 64px; }
+  .hero { padding: 36px 0 64px; }
   .hero-visual {
     background: var(--lavender); border-radius: var(--r-l);
     padding: 36px 24px 28px; margin-bottom: 40px;
   }
   .hero-caption { margin-top: 18px; font-size: 14px; text-align: center; }
-  .hero h1 { font-size: 30px; line-height: 1.5; margin-bottom: 24px; }
+  .hero h1 { font-size: min(8.5vw, 30px); line-height: 1.5; margin-bottom: 16px; }
+  .hero-message {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    font-size: 15px; line-height: 1.75;
+  }
+  .hero-message svg { flex: none; width: min(26vw, 120px); }
+  .hero-message span, .hero-message + p span { display: inline-block; }
   .status {
-    margin-top: 32px; padding: 20px 24px; border-radius: var(--r-m);
+    margin: 20px 0 24px; padding: 16px 20px; border-radius: var(--r-m);
     border: 1.5px solid var(--ink); font-size: 14px; line-height: 1.8;
   }
   .status strong { display: block; margin-bottom: 4px; }
@@ -338,9 +344,32 @@
   <!-- 1. ファーストビュー -->
   <section class="hero">
     <div class="wrap">
-      <h1>アプリが開かない時間を、<br>先に設定しておきませんか</h1>
-      <p>ShieldApp は、よく触ってしまうアプリが決めた時間だけ開かなくなる状態を、あらかじめ設定しておく iPhone アプリです。</p>
-      <p>アプリが開かない時間は、そのまま自分の時間になります。早く眠ることも、本を読むことも、勉強を進めることも、その時間の使い方は自分で決めることができます。</p>
+      <h1>あれ、なんでスマホ<br>開いたんだっけ？</h1>
+      <div class="hero-message">
+        <!-- ShieldMoonMark.crescent（進捗 0.2）の星の半径と透明度 -->
+        <svg viewBox="-112 -84 224 168" aria-hidden="true">
+          <defs>
+            <path id="hero-star" d="M0 -1 Q.22 -.22 1 0 Q.22 .22 0 1 Q-.22 .22 -1 0 Q-.22 -.22 0 -1Z"/>
+          </defs>
+          <g transform="scale(.97667)">
+            <circle r="72" fill="currentColor"/>
+            <circle cx="39" cy="-23" r="60" fill="var(--bg)"/>
+            <path d="M-46 20 Q-43 27 -36 23 M-54 3 Q-51 9 -45 5 M-32 9 Q-29 15 -23 11"
+              fill="none" stroke="var(--bg)" stroke-width="3.2" stroke-linecap="round"/>
+            <g fill="#6ECEC0">
+              <use href="#hero-star" transform="translate(24 -10) scale(22.406)"/>
+              <g opacity=".608">
+                <use href="#hero-star" transform="translate(-99 -48) scale(7.249)"/>
+                <use href="#hero-star" transform="translate(-79 -71) scale(3.222)"/>
+                <use href="#hero-star" transform="translate(98 24) scale(4.833)"/>
+                <use href="#hero-star" transform="translate(83 55) scale(2.416)"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <p>つい開いちゃうアプリは<br><span>決めた時間だけ</span><span>ぼくがブロックするよ。</span></p>
+      </div>
+      <p>ShieldApp で、iPhone のアプリを<span>使わない時間を決められます。</span></p>
 
       <div class="status">
         <strong>現在、公開の準備をしています。</strong>
