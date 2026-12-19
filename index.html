@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FBFBF8">
-<title>ShieldApp｜よく触ってしまうアプリが開かない時間を、あらかじめ設定する iPhone アプリ</title>
-<meta name="description" content="ShieldApp は、よく触ってしまうアプリを決めた時間だけブロックする iPhone アプリです。アプリが開かない時間をあらかじめ設定しておくことで、自分の時間を作ります。現在、公開の準備をしています。">
-<meta property="og:title" content="ShieldApp｜よく触ってしまうアプリが開かない時間を、あらかじめ設定する iPhone アプリ">
-<meta property="og:description" content="決めた時間だけアプリが開かない状態を、あらかじめ設定しておく iPhone アプリです。現在、公開の準備をしています。">
+<title>ShieldApp｜つい開くアプリを、決めた時間だけブロック</title>
+<meta name="description" content="寝る前の15分だけ、動画アプリをお休み。ShieldAppは、使わないアプリと時間を自分で選べるiPhoneアプリです。公開準備中。">
+<meta property="og:title" content="ShieldApp｜つい開くアプリを、決めた時間だけブロック">
+<meta property="og:description" content="寝る前の15分だけ、動画アプリをお休み。ShieldAppは、使わないアプリと時間を自分で選べるiPhoneアプリです。公開準備中。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ka-dev-p.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,274 +15,128 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FBFBF8;
-    --ink: #1D1D1F;
-    --sub: #5E5E62;
-    --line: #E8E8E2;
-    --mint: #DCEEE8;
-    --lavender: #E2DEF6;
-    --yellow: #F6EBC2;
-    --peach: #FBE3D3;
-    --sky: #DCEBF7;
-    --white: #FFFFFF;
-    --r-l: 32px;
-    --r-m: 24px;
-    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #fbfbf8;
+    --ink: #1d1d1f;
+    --muted: #525256;
+    --line: #dcdcd6;
+    --mint: #dceee8;
+    --lavender: #e2def6;
+    --yellow: #f8ebbd;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
+  * { margin: 0; box-sizing: border-box; }
   body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 1.9;
-    letter-spacing: 0.02em;
+    background: var(--bg); color: var(--ink);
+    font: 400 17px/1.95 "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
+    line-break: strict; overflow-wrap: anywhere;
   }
-  h1, h2, h3, strong, b { font-weight: 500; }
-  h1, h2, h3 { text-wrap: balance; word-break: keep-all; }
-  .scene h3 { word-break: keep-all; }
-  .wrap { max-width: 560px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 72px 0; }
-  main section:not(.hero) { padding-top: 0; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 13px; color: var(--sub); letter-spacing: 0.08em;
-    margin-bottom: 16px;
+  h1, h2, h3, strong, summary, th { font-weight: 500; }
+  h1, h2 { line-height: 1.45; letter-spacing: -.025em; }
+  h1 { font-size: clamp(32px, 4.4vw, 55px); }
+  h2 { font-size: clamp(28px, 3.4vw, 42px); }
+  a { color: inherit; text-underline-offset: .3em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #087c70; outline-offset: 5px; }
+  .skip { position: absolute; top: -6em; background: white; z-index: 1; }
+  .skip:focus { top: 0; }
+  .wrap { width: min(1080px, 89%); margin-inline: auto; }
+  header, nav, .brand, .links { display: flex; align-items: center; }
+  header { justify-content: space-between; min-height: 84px; }
+  .brand { font-size: 22px; font-weight: 500; gap: 10px; }
+  .brand::before { content: ""; width: 17px; height: 17px; border: 5px solid; border-radius: 50%; }
+  nav, .links { gap: 26px; font-size: 15px; }
+  nav a { text-decoration: none; }
+  .status { display: inline-block; font-size: 13px; background: var(--yellow); padding: 4px 16px; border-radius: 30px; }
+  .pair { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6%; align-items: center; padding-block: 72px; }
+  .hero { padding: 30px 0 78px; }
+  .hero svg { width: 122px; display: block; margin: 0 0 18px -6px; }
+  .copy p { max-width: 25em; margin-top: 1.1em; }
+  .story { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.85; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 24px; border-radius: 50px;
+    background: var(--ink); color: white; padding: 11px 25px; margin-top: 30px;
+    text-decoration: none; font-size: 16px;
   }
-  .eyebrow::before {
-    content: ""; width: 12px; height: 12px; border-radius: 50%;
-    border: 2.5px solid var(--ink);
+  .cta:hover { background: #39393e; }
+  .art {
+    display: grid; place-items: center; padding: 38px 16px; background: var(--lavender);
+    border-radius: 46px; position: relative; isolation: isolate;
   }
-  h2 { font-size: 24px; line-height: 1.6; margin-bottom: 20px; }
-  h3 { font-size: 18px; line-height: 1.6; }
-  p + p { margin-top: 14px; }
-  .lead { color: var(--sub); }
-  .note { font-size: 13px; color: var(--sub); line-height: 1.8; }
-
-  /* header */
-  header { padding: 24px 0 0; }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; }
-  .logo { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500; }
-  .logo svg { width: 28px; height: 28px; }
-  .badge {
-    font-size: 12px; padding: 6px 14px; border-radius: 999px;
-    background: var(--yellow); line-height: 1.4;
-  }
-
+  .hero .art { border-radius: 50% 50% 46px 46px / 35% 35% 46px 46px; padding-top: 56px; }
+  .hero .art::before, .hero .art::after { position: absolute; content: "✦"; color: white; z-index: -1; }
+  .hero .art::before { top: 21%; left: 9%; font-size: 36px; }
+  .hero .art::after { bottom: 23%; right: 10%; font-size: 24px; }
   .phone {
-    display: block; width: min(100%, 304px); margin: 0 auto;
-    background: var(--ink); border-radius: 16% / 7.5%; padding: 7px;
+    display: block; width: min(100%, 276px); padding: 6px; border-radius: 43px;
+    background: var(--ink); box-shadow: 0 14px 24px #24203317; cursor: zoom-in;
   }
-  .phone img { display: block; width: 100%; height: auto; border-radius: 14% / 6.5%; }
-  .example-label { font-size: 11px; color: var(--sub); text-align: right; margin-top: 8px; }
-
-  /* hero */
-  .hero { padding: 36px 0 64px; }
-  .hero-visual {
-    background: var(--lavender); border-radius: var(--r-l);
-    padding: 36px 24px 28px; margin-bottom: 40px;
-  }
-  .hero-caption { margin-top: 18px; font-size: 14px; text-align: center; }
-  .hero h1 { font-size: min(8.5vw, 30px); line-height: 1.5; margin-bottom: 16px; }
-  .hero-message {
-    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
-    font-size: 15px; line-height: 1.75;
-  }
-  .hero-message svg { flex: none; width: min(26vw, 120px); }
-  .hero-message span, .hero-message + p span { display: inline-block; }
-  .status {
-    margin: 20px 0 24px; padding: 16px 20px; border-radius: var(--r-m);
-    border: 1.5px solid var(--ink); font-size: 14px; line-height: 1.8;
-  }
-  .status strong { display: block; margin-bottom: 4px; }
-
-  /* worries */
-  .worries { list-style: none; display: grid; gap: 12px; margin-top: 8px; }
-  .worries li {
-    background: var(--white); border: 1px solid var(--line); border-radius: var(--r-m);
-    padding: 18px 22px 18px 52px; position: relative; font-size: 15px;
-  }
-  .worries li::before {
-    content: ""; position: absolute; left: 22px; top: 24px; width: 12px; height: 12px;
-    border-radius: 50%; border: 2px solid var(--ink);
-  }
-
-  /* scenes */
-  .scenes { display: grid; gap: 16px; margin-top: 32px; }
-  .scene { border-radius: var(--r-m); padding: 28px 24px; }
-  .scene .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-  .scene .time {
-    font-size: 13px; background: rgba(255,255,255,0.7); padding: 4px 12px; border-radius: 999px; white-space: nowrap;
-  }
-  .scene p { font-size: 15px; }
-
-  /* calc */
-  .calc { background: var(--white); border-radius: var(--r-l); padding: 32px 24px; border: 1px solid var(--line); margin-top: 32px; }
-  .calc-row { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; border-bottom: 1px dashed var(--line); }
-  .calc-row:last-of-type { border-bottom: none; }
-  .calc-row .k { color: var(--sub); font-size: 15px; }
-  .calc-row .v { font-size: 22px; font-weight: 500; }
-  .calc-row .v small { font-size: 14px; font-weight: 400; margin-left: 2px; }
-  .calc .formula { font-size: 13px; color: var(--sub); text-align: right; display: block; line-height: 1.4; }
-  .calc .note { margin-top: 16px; }
-
-  /* steps */
-  .steps { list-style: none; counter-reset: s; margin-top: 32px; display: grid; gap: 12px; }
-  .steps li { counter-increment: s; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-m); padding: 22px 24px 22px 72px; position: relative; font-size: 15px; }
-  .steps li::before {
-    content: counter(s); position: absolute; left: 22px; top: 22px;
-    width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink);
-    display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; line-height: 1;
-  }
-  .steps li b { display: block; margin-bottom: 4px; }
-
-  /* features */
-  .feature { border-radius: var(--r-l); padding: 32px 24px; margin-top: 24px; }
-  .feature .num {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink);
-    font-size: 14px; font-weight: 500; margin-bottom: 16px;
-  }
-  .feature h3 { margin-bottom: 12px; }
-  .feature p { font-size: 15px; }
-  .feature .phone { margin-top: 24px; }
-
-  /* extras */
-  .extras { display: grid; gap: 16px; margin-top: 32px; }
-  .extra { background: var(--white); border: 1px solid var(--line); border-radius: var(--r-m); padding: 24px; display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; }
-  .extra .icon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-  .extra .icon svg { width: 22px; height: 22px; }
-  .extra h3 { font-size: 16px; margin-bottom: 6px; }
-  .extra p { font-size: 14px; color: var(--sub); }
-
-  /* pricing */
-  .plans { display: grid; gap: 16px; margin-top: 32px; }
-  .plan { border-radius: var(--r-l); padding: 32px 24px; }
-  .plan.free { background: var(--mint); }
-  .plan.pro { background: var(--white); border: 2px solid var(--ink); }
-  .plan .name { font-size: 20px; font-weight: 500; }
-  .plan .price { margin: 8px 0 20px; font-size: 15px; }
-  .plan .price b { font-size: 26px; }
-  .plan ul { list-style: none; }
-  .plan li { padding: 10px 0 10px 28px; position: relative; font-size: 15px; border-top: 1px solid rgba(29,29,31,0.08); }
-  .plan li::before { content: ""; position: absolute; left: 2px; top: 18px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); }
-  .plan .note { margin-top: 16px; }
-
-  /* maker */
-  .maker { background: var(--sky); border-radius: var(--r-l); padding: 40px 24px; }
-  .maker p { font-size: 15px; }
-
-  /* closing */
-  .closing-card { margin-top: 8px; background: var(--peach); border-radius: var(--r-l); padding: 40px 24px; text-align: center; }
-  .closing-card .mascot { width: 64px; height: 64px; margin: 0 auto 20px; display: block; }
-  .closing-card h3 { font-size: 20px; margin-bottom: 12px; }
-  .closing-card p { font-size: 15px; }
-  .closing-card .closing-link { margin-top: 16px; }
-  .closing-card .closing-link a { color: var(--ink); font-weight: 500; text-underline-offset: 4px; }
-
-  footer { padding: 48px 0 64px; text-align: center; font-size: 13px; color: var(--sub); }
-  footer .logo { justify-content: center; margin-bottom: 12px; color: var(--ink); font-size: 16px; }
-  footer .logo svg { width: 22px; height: 22px; }
-
-  @media (min-width: 768px) {
-    .wrap { max-width: 640px; }
-    section { padding: 96px 0; }
-    .hero h1 { font-size: 36px; }
-    h2 { font-size: 28px; }
-    .scenes { grid-template-columns: 1fr 1fr; }
-    .scene:first-child { grid-column: 1 / -1; }
-    .plans { grid-template-columns: 1fr 1fr; }
-  }
-
-  /* skip link */
-  .skip-link {
-    position: absolute; left: 16px; top: -60px; z-index: 10;
-    background: var(--ink); color: var(--white); padding: 10px 18px;
-    border-radius: 999px; font-size: 14px; text-decoration: none;
-    transition: top 0.25s var(--ease-out);
-  }
-  .skip-link:focus-visible { top: 12px; }
-
-  /* focus and link states */
-  a { touch-action: manipulation; }
-  a:focus-visible {
-    outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px;
-  }
-  footer a { text-underline-offset: 4px; }
-  footer a:hover { text-decoration: underline; }
-
-  /* numbers */
-  .calc .v { font-variant-numeric: tabular-nums; }
-
-  /* motion */
-  .js .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
-    transition-delay: var(--d, 0s);
-  }
-  .js .reveal.in { opacity: 1; transform: none; }
-  .hero-visual { animation: hero-in 0.9s var(--ease-out) both; }
-  @keyframes hero-in {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: none; }
-  }
-  .closing-card .mascot { animation: float 5s ease-in-out infinite; }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-  }
-  @media (hover: hover) {
-    .scene, .extra, .feature { transition: transform 0.35s var(--ease-out); }
-    .scene:hover, .extra:hover, .feature:hover { transform: translateY(-2px); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .js .reveal { opacity: 1; transform: none; transition: none; }
-    .hero-visual, .closing-card .mascot { animation: none; }
-    .scene, .extra, .feature { transition: none; }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 37px; }
+  .chapter { border-top: 1px solid var(--line); }
+  .chapter .copy { max-width: 420px; justify-self: center; }
+  .chapter .copy p { color: var(--muted); }
+  .chapter .art { background: var(--mint); }
+  .chapter:nth-child(even) .art { grid-area: 1/1; }
+  #morning .art { background: var(--yellow); }
+  #week .art { background: var(--lavender); }
+  .when { display: inline-block; font-size: 15px; margin-bottom: 20px; letter-spacing: .08em; }
+  .when::before { content:""; display:inline-block; vertical-align: .05em; width: .7em; height: .7em; border-radius: 50%; background: #65bcae; margin-right: 10px; }
+  #morning .when::before { background: #e9ad3d; }
+  #week .when::before { background: #a699d6; }
+  .caption { color: var(--muted); text-align: center; font-size: 14px; margin: -28px auto 68px; }
+  .info { max-width: 760px; margin: auto; padding-block: 62px; border-top: 1px solid var(--line); }
+  .info h2 { font-size: clamp(26px, 3.5vw, 34px); margin-bottom: 22px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 18px 0; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "＋"; }
+  details[open] summary::after { content: "−"; }
+  details p { padding-bottom: 20px; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: 16px; margin: 26px 0; }
+  th, td { padding: 12px 5px; text-align: center; border-bottom: 1px solid var(--line); }
+  th:first-child { text-align: left; }
+  tr > :nth-child(2) { background: var(--mint); }
+  .prices span { display: inline-block; margin-right: .8em; }
+  .note { font-size: 14px; color: var(--muted); }
+  footer { padding: 36px 0; background: var(--mint); }
+  .links { flex-wrap: wrap; gap: 10px 26px; margin-top: 14px; }
+  @media(max-width: 760px) {
+    body { font-size: 16px; }
+    header { min-height: 66px; }
+    nav a { display: none; }
+    .brand { font-size: 19px; }
+    .brand::before { width: 14px; height: 14px; border-width: 4px; }
+    .status { font-size: 12px; padding-inline: 11px; }
+    .wrap { max-width: 510px; }
+    .pair { grid-template-columns: 100%; gap: 30px; padding-block: 44px; }
+    .hero { padding-top: 18px; }
+    .hero svg { width: 86px; margin-bottom: 10px; }
+    h1 { font-size: min(9.3vw, 48px); }
+    .story { font-size: min(4.55vw, 20px); }
+    .cta { margin-top: 22px; }
+    .chapter .copy { justify-self: start; }
+    .chapter:nth-child(even) .art { grid-area: auto; }
+    .art, .hero .art { border-radius: 32px; padding: 28px 14px; }
+    .hero .art { padding-top: 36px; border-radius: 48% 48% 32px 32px / 20% 20% 32px 32px; }
+    .phone { width: min(74vw, 276px); }
+    .caption { margin: -19px 0 42px; }
+    .info { padding-block: 40px; }
+    table { font-size: 14px; }
+    .links { font-size: 14px; gap: 10px 18px; }
   }
 </style>
 </head>
 <body>
-
-<!-- 共有パーツ：月のマスコット -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <mask id="moon-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-      <rect width="100" height="100" fill="#fff"/>
-      <circle cx="66" cy="38" r="32" fill="#000"/>
-    </mask>
-    <symbol id="moon" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="40" fill="#1D1D1F" mask="url(#moon-cut)"/>
-      <circle cx="23" cy="54" r="3.5" fill="#fff"/>
-      <circle cx="34" cy="67" r="3.5" fill="#fff"/>
-    </symbol>
-    <symbol id="ring-logo" viewBox="0 0 32 32">
-      <circle cx="16" cy="16" r="11" fill="none" stroke="#1D1D1F" stroke-width="5"/>
-    </symbol>
-  </defs>
-</svg>
-
-<a class="skip-link" href="#main">本文へ移動</a>
-
-<header>
-  <div class="wrap">
-    <div class="logo"><svg aria-hidden="true"><use href="#ring-logo"/></svg>ShieldApp</div>
-    <span class="badge">公開準備中</span>
-  </div>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="wrap">
+  <div class="brand">ShieldApp</div>
+  <nav aria-label="ページ内の案内">
+    <a href="#night">使い方</a><a href="#questions">よくある質問</a><a href="#plans">料金</a>
+    <span class="status">iPhone版 公開準備中</span>
+  </nav>
 </header>
-
-<main id="main">
-
-  <!-- 1. ファーストビュー -->
-  <section class="hero">
-    <div class="wrap">
-      <h1>あれ、なんでスマホ<br>開いたんだっけ？</h1>
-      <div class="hero-message">
-        <!-- ShieldMoonMark.crescent（進捗 0.2）の星の半径と透明度 -->
-        <svg viewBox="-112 -84 224 168" aria-hidden="true">
+<main class="wrap" id="main">
+  <section class="pair hero">
+    <div class="copy">
+      <svg viewBox="-112 -84 224 168" aria-hidden="true">
           <defs>
             <path id="hero-star" d="M0 -1 Q.22 -.22 1 0 Q.22 .22 0 1 Q-.22 .22 -1 0 Q-.22 -.22 0 -1Z"/>
           </defs>
@@ -302,287 +156,89 @@
             </g>
           </g>
         </svg>
-        <p>つい開いちゃうアプリは<br><span>決めた時間だけ</span><span>ぼくがブロックするよ。</span></p>
-      </div>
-      <p>ShieldApp で、iPhone のアプリを<span>使わない時間を決められます。</span></p>
-
-      <div class="status">
-        <strong>現在、公開の準備をしています。</strong>
-        ShieldApp はまだダウンロードできません。公開まで、もう少しお待ちください。
-      </div>
-
-      <div class="hero-visual">
-        <a class="phone" href="images/shieldapp/home.webp">
+      <h1>あれ、なんでスマホ<br>開いたんだっけ？</h1>
+      <p class="story">そうだ、アラーム。<br>動画は3本も見たのに、<br>まだセットしてない。</p>
+      <p>ShieldAppは、選んだアプリを決めた時間だけブロックするiPhoneアプリです。</p>
+      <a class="cta" href="#night">使い方を見る <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="art"><a class="phone" href="images/shieldapp/home.webp">
           <img src="images/shieldapp/home.webp" width="1206" height="2622" alt="今日の利用時間を昨日と先週の同じ曜日と比べられるホーム画面を拡大">
-        </a>
-        <p class="hero-caption">画面の数値は一例です。</p>
-      </div>
-    </div>
+        </a></div>
   </section>
-
-  <!-- 2. 悩み -->
-  <section>
-    <div class="wrap">
-      <div class="eyebrow">こんな方に</div>
-      <h2>「触らないようにしよう」と思っても、つい開いてしまいます</h2>
-      <ul class="worries">
-        <li>寝る前に動画を見始めて、気づくと夜中になっています。</li>
-        <li>勉強を始めても、つい SNS を開いてしまいます。</li>
-        <li>仕事中にスマホが気になって、作業が止まってしまいます。</li>
-        <li>子どもが寝たあとの時間が、SNS を見ているうちに過ぎてしまいます。</li>
-      </ul>
+  <section class="pair chapter" id="night">
+    <div class="copy">
+      <span class="when">寝る前</span>
+      <h2>動画はここまで。<br>あとはアラーム。</h2>
+      <p>クイックブロックで「15分」を選び、動画アプリだけをブロック。途中でついアイコンを押しても、動画は開きません。</p>
+      <p>時計はそのまま使えます。明日のアラームをセットしたら、おやすみなさい。</p>
     </div>
-  </section>
-
-  <!-- 3. 場面 -->
-  <section>
-    <div class="wrap">
-      <div class="eyebrow">使い方の例</div>
-      <h2>アプリが開かない時間帯が、自分の時間になります</h2>
-      <p class="lead">ブロックする時間帯は、人によって違います。ここでは5つの例を紹介します。</p>
-
-      <div class="scenes">
-        <div class="scene" style="background: var(--lavender);">
-          <div class="head"><h3>夜更かしをやめて、そのまま眠ることができます</h3><span class="time">毎日 23:00〜7:00</span></div>
-          <p>寝る前に動画を見続けてしまうときは、夜の時間帯に SNS と動画アプリのブロックを予約しておきます。布団の中で開こうとしてもアプリは開かないため、そのまま電気を消して眠ることができます。</p>
-        </div>
-        <div class="scene" style="background: var(--mint);">
-          <div class="head"><h3>学校から帰ったあとの2時間が、勉強の時間になります</h3><span class="time">平日 19:00〜21:00</span></div>
-          <p>平日の夕方に2時間だけブロックを予約しておくと、その間は SNS やゲームのアプリが開きません。机に向かう時間を確保できます。</p>
-        </div>
-        <div class="scene" style="background: var(--sky);">
-          <div class="head"><h3>午前中を、仕事の作業に充てることができます</h3><span class="time">平日 9:00〜12:00</span></div>
-          <p>集中したい午前中の時間帯を予約しておきます。連絡だけモードを使用すれば、電話や仕事の連絡に使うアプリは残したまま、ほかのアプリはすべて止まります。</p>
-        </div>
-        <div class="scene" style="background: var(--yellow);">
-          <div class="head"><h3>週末の朝に、毎週同じ時間から資格の勉強を始めることができます</h3><span class="time">土日 8:00〜10:00</span></div>
-          <p>土日の朝に2時間ずつブロックを予約しておきます。気分に左右されず、試験の日まで毎週同じ時間に勉強を始めることができます。</p>
-
-        </div>
-        <div class="scene" style="background: var(--peach);">
-          <div class="head"><h3>子どもが寝たあとの時間を、読書や趣味に使用できます</h3><span class="time">毎日 21:30〜23:00</span></div>
-          <p>寝かしつけが終わったあとの時間帯に SNS を止めておきます。画面を眺め続けてしまうことなく、その時間を読書や趣味に使用できます。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. 時間の計算 -->
-  <section>
-    <div class="wrap">
-      <div class="eyebrow">時間の計算</div>
-      <h2>1日1時間でも、続けるとこれだけの時間になります</h2>
-      <p class="lead">1日に1時間、スマホを触らない時間を作ったとします。その時間を足していくと、次のようになります。</p>
-
-      <div class="calc">
-        <div class="calc-row"><span class="k">1日</span><span class="v">1<small>時間</small></span></div>
-        <div class="calc-row"><span class="k">1週間</span><span><span class="v">7<small>時間</small></span><span class="formula">1時間 × 7日</span></span></div>
-        <div class="calc-row"><span class="k">1か月</span><span><span class="v">30<small>時間</small></span><span class="formula">1時間 × 30日</span></span></div>
-        <div class="calc-row"><span class="k">1年</span><span><span class="v">365<small>時間</small></span><span class="formula">1時間 × 365日</span></span></div>
-        <p class="note">これは単純な掛け算です。実際に使用した時間ではありません。ShieldApp では、自分がブロックした時間が記録に残ります。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. 使い方 -->
-  <section>
-    <div class="wrap">
-      <div class="eyebrow">使い方</div>
-      <h2>始めるために必要なのは、三つ決めて設定するだけです</h2>
-      <p class="lead">まずは短い時間からで大丈夫です。予定ブロックを1件だけ作ることから始めます。</p>
-
-      <ol class="steps">
-        <li><b>止めるアプリを決めます</b>自分がよく触ってしまうアプリを、一つか二つ選択します。</li>
-        <li><b>時間帯を決めます</b>たとえば「平日の 23:00〜7:00」のように、まずは一つだけ決めます。</li>
-        <li><b>その時間にやることを決めます</b>早く眠る、本を読む、勉強をするなど、空いた時間にすることを一つ決めておきます。</li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 6. 主な機能 -->
-  <section>
-    <div class="wrap">
-      <div class="eyebrow">主な機能</div>
-      <h2>決めた時間にも今すぐにもアプリを止めて、作った時間を記録できます</h2>
-      <p class="lead">ShieldApp は、iOS の Screen Time の仕組みを使ってアプリをブロックします。</p>
-
-      <div class="feature" style="background: var(--lavender);">
-        <span class="num">1</span>
-        <h3>予定ブロック</h3>
-        <p>曜日と時間帯を決めて、ブロックを予約します。開始と終了の時刻は、時間軸の上で調整できます。</p>
-        <p>毎日の寝る前や平日の勉強の時間など、決まった時間にアプリが開かない状態を作ることができます。</p>
-        <a class="phone" href="images/shieldapp/schedule.webp">
-          <img src="images/shieldapp/schedule.webp" width="1206" height="2622" loading="lazy" alt="曜日と時間帯を選ぶ予定の編集画面を拡大">
-        </a>
-        <p class="example-label">画面の数値は一例です。</p>
-      </div>
-
-      <div class="feature" style="background: var(--mint);">
-        <span class="num">2</span>
-        <h3>クイックブロック</h3>
-        <p>今すぐ集中したいときに使用する機能です。止めるアプリと時間を選択すると、その場でブロックが始まります。</p>
-        <p>コントロールセンターからも開始できるため、アプリを開く手間はかかりません。</p>
-        <a class="phone" href="images/shieldapp/quick.webp">
+    <div class="art"><a class="phone" href="images/shieldapp/quick.webp">
           <img src="images/shieldapp/quick.webp" width="1206" height="2622" loading="lazy" alt="ブロックする時間を選ぶクイックブロックの画面を拡大">
-        </a>
-        <p class="example-label">画面の数値は一例です。</p>
-      </div>
-
-      <div class="feature" style="background: var(--yellow);">
-        <span class="num">3</span>
-        <h3>記録とふりかえり</h3>
-        <p>ブロックした時間は、記録に残ります。記録は週や月のグラフで確認できます。</p>
-        <p>自分がどの曜日にどれだけの時間を作ったかが、グラフで分かります。</p>
-        <a class="phone" href="images/shieldapp/review.webp">
+        </a></div>
+  </section>
+  <section class="pair chapter" id="morning">
+    <div class="copy">
+      <span class="when">平日の朝</span>
+      <h2>ニュースは<br>電車に乗ってから。</h2>
+      <p>雨が降るかだけ知りたかったのに、気づけばニュースを読んでいる。あ、もう家を出る時間だ。</p>
+      <p>「平日の朝6時から7時まで」と予定を入れておけば、毎週その時間にニュースアプリだけが開かなくなります。天気予報も乗換案内も、いつもどおり。</p>
+    </div>
+    <div class="art"><a class="phone" href="images/shieldapp/schedule.webp">
+          <img src="images/shieldapp/schedule.webp" width="1206" height="2622" loading="lazy" alt="曜日と時間帯を選ぶ予定の編集画面を拡大">
+        </a></div>
+  </section>
+  <section class="pair chapter" id="week">
+    <div class="copy">
+      <span class="when">週末</span>
+      <h2>木曜日、<br>何してたっけ？</h2>
+      <p>今週いちばん長くブロックしたのは木曜日。そういえば、読みかけの本を一気に読んだのも、あの晩だった。</p>
+      <p>「ふりかえり」では、スマホを使った時間と、アプリをブロックした時間を別々に見られます。</p>
+    </div>
+    <div class="art"><a class="phone" href="images/shieldapp/review.webp">
           <img src="images/shieldapp/review.webp" width="1206" height="1816" loading="lazy" alt="デトックスの記録をグラフで見るふりかえり画面を拡大">
-        </a>
-        <p class="example-label">画面の数値は一例です。</p>
-      </div>
-    </div>
+        </a></div>
   </section>
-
-  <!-- 7. そのほかの機能 -->
-  <section>
-    <div class="wrap">
-      <div class="eyebrow">そのほかの機能</div>
-      <h2>アプリを止めている間も、必要な連絡や急な用事に対応できます</h2>
-      <p class="lead">アプリを止めている間も、必要な連絡は受け取ることができます。急な用事があるときや、設定がずれたときのための仕組みも用意しています。</p>
-
-      <div class="extras">
-        <div class="extra">
-          <div class="icon" style="background: var(--peach);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"><path d="M5 19h14M7 15l8-8 2 2-8 8H7v-2z"/></svg>
-          </div>
-          <div>
-            <h3>反省文での解除</h3>
-            <p>ブロック中にどうしてもアプリを開く必要があるときは、理由を文章で書くと解除することができます。解除できる回数には上限があります。</p>
-          </div>
-        </div>
-        <div class="extra">
-          <div class="icon" style="background: var(--mint);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"><path d="M5 5h14v10H10l-5 4V5z"/></svg>
-          </div>
-          <div>
-            <h3>連絡だけモード</h3>
-            <p>LINE や電話など、自分で選んだアプリだけを残します。それ以外のアプリは、すべて止まります。</p>
-          </div>
-        </div>
-        <div class="extra">
-          <div class="icon" style="background: var(--sky);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-          </div>
-          <div>
-            <h3>点検と自動修復</h3>
-            <p>ブロックの設定がずれて効かなくなっていないかを、アプリが点検します。ずれていた場合は、アプリが設定を直します。</p>
-          </div>
-        </div>
-        <div class="extra">
-          <div class="icon" style="background: var(--lavender);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 8h4"/></svg>
-          </div>
-          <div>
-            <h3>ウィジェットと Live Activity</h3>
-            <p>ホーム画面とロック画面に、ブロックの残り時間が表示されます。あと何分かがそのまま分かります。</p>
-          </div>
-        </div>
-      </div>
-    </div>
+  <p class="caption">画面の数値は一例です。画像を押すと拡大できます。</p>
+  <section class="info" id="questions">
+    <h2>よくある質問</h2>
+    <details>
+      <summary>家族からの連絡は受け取れますか？</summary>
+      <p>はい。動画アプリだけをブロックすれば、電話やメッセージは使えます。使いたいアプリを先に選ぶ「連絡だけ」モードもあります。</p>
+    </details>
+    <details>
+      <summary>途中でどうしても開きたくなったら？</summary>
+      <p>通常のブロック中は、開く理由を反省文に書くと、そのアプリのブロックを解除できます。無料プランでは週1回、Proでは週3回までです。</p>
+    </details>
+    <details>
+      <summary>残り時間はどこでわかりますか？</summary>
+      <p>iPhoneのロック画面で残り時間を確認できます。ホーム画面にはウィジェットも置けます。</p>
+    </details>
   </section>
-
-  <!-- 8. 料金 -->
-  <section>
-    <div class="wrap">
-      <div class="eyebrow">料金</div>
-      <h2>まずは Free プランから始めることができます</h2>
-      <p class="lead">ShieldApp には Free と Pro の2つのプランがあります。Free でも、予定ブロックを2件まで作成できます。ブロックの解除はお金では購入できず、Pro で増えるのはブロックの道具と記録の範囲だけです。</p>
-
-      <div class="plans">
-        <div class="plan free">
-          <div class="name">Free</div>
-          <div class="price"><b>無料</b></div>
-          <ul>
-            <li>予定ブロック 2件</li>
-            <li>アプリセットの保存 1件</li>
-            <li>反省文での解除 週1回</li>
-          </ul>
-        </div>
-        <div class="plan pro">
-          <div class="name">Pro</div>
-          <div class="price">年額 <b>4,800円</b>（7日間の無料体験つき）<br>3か月 <b>2,000円</b>　月額 <b>800円</b></div>
-          <ul>
-            <li>予定ブロック 最大20件</li>
-            <li>アプリセットの保存 10件</li>
-            <li>反省文での解除 週3回</li>
-            <li>記録の CSV 書き出し</li>
-            <li>過去の週・月ごとの記録</li>
-            <li>週のふりかえりコメント</li>
-          </ul>
-          <p class="note">※ 価格は公開時点の予定です。</p>
-        </div>
-      </div>
-    </div>
+  <section class="info" id="plans">
+    <h2>料金</h2>
+    <p>「平日の朝」と「寝る前」の2件なら、無料で登録できます。昼休みや週末の予定も加えたい方は、Proで20件まで登録できます。</p>
+    <table aria-label="無料プランとProの違い">
+      <thead><tr><th scope="col">プランの違い</th><th scope="col">無料</th><th scope="col">Pro</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ブロックの予定</th><td>2件</td><td>20件</td></tr>
+        <tr><th scope="row">アプリセット</th><td>1件</td><td>10件</td></tr>
+        <tr><th scope="row">反省文での解除</th><td>週1回</td><td>週3回</td></tr>
+      </tbody>
+    </table>
+    <p class="prices"><strong>Proの予定価格</strong><br><span>月額800円</span><span>3か月2,000円</span><span>年額4,800円</span></p>
+    <p class="note">年額プランには7日間の無料体験を予定しています。</p>
   </section>
-
-  <!-- 9. 作っている人 -->
-  <section>
-    <div class="wrap">
-      <div class="maker">
-        <div class="eyebrow">作っている人</div>
-        <h2>個人で開発しています</h2>
-        <p>ShieldApp は、個人の開発者が作っているアプリです。現在は、公開に向けて準備を進めています。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. 締め -->
-  <section>
-    <div class="wrap">
-      <div class="closing-card">
-        <svg class="mascot" aria-hidden="true"><use href="#moon"/></svg>
-        <h3>まずは1件だけ設定して、自分の時間を作りませんか</h3>
-        <p>公開まで、もう少しお待ちください。</p>
-        <p class="closing-link">対応機種や使い方の質問は <a href="support.html">サポートページ</a> にまとめています。</p>
-      </div>
-    </div>
-  </section>
-
 </main>
-
-<script>
-  document.documentElement.classList.add('js');
-  (function () {
-    var targets = document.querySelectorAll(
-      'h2, .lead, .status, .worries li, .scene, .calc, .steps li, .feature, .extra, .plan, .maker, .closing-card'
-    );
-    targets.forEach(function (el, i) {
-      el.classList.add('reveal');
-      el.style.setProperty('--d', (i % 4) * 0.08 + 's');
-    });
-    if (!('IntersectionObserver' in window)) {
-      targets.forEach(function (el) { el.classList.add('in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    targets.forEach(function (el) { io.observe(el); });
-  })();
-</script>
-
 <footer>
-  <div class="logo"><svg aria-hidden="true"><use href="#ring-logo"/></svg>ShieldApp</div>
-  <p>iPhone 向けアプリ（公開準備中）</p>
-  <p style="margin-top: 16px;">
-    <a href="support.html" style="color: inherit;">サポート</a>　・　
-    <a href="privacy-policy.html" style="color: inherit;">プライバシーポリシー</a>　・　
-    <a href="terms-of-service.html" style="color: inherit;">利用規約</a>
-  </p>
+  <div class="wrap">
+    <div class="brand">ShieldApp</div>
+    <p>iPhone版は現在、公開準備中です。</p>
+    <div class="links">
+      <a href="support.html">サポート</a>
+      <a href="privacy-policy.html">プライバシーポリシー</a>
+      <a href="terms-of-service.html">利用規約</a>
+    </div>
+  </div>
 </footer>
-
 </body>
 </html>
