@@ -42,7 +42,7 @@
   }
   h1, h2, h3, strong, b { font-weight: 500; }
   h1, h2, h3 { text-wrap: balance; word-break: keep-all; }
-  .mini-row, .app, .scene h3 { word-break: keep-all; }
+  .scene h3 { word-break: keep-all; }
   .wrap { max-width: 560px; margin: 0 auto; padding: 0 24px; }
   section { padding: 72px 0; }
   main section:not(.hero) { padding-top: 0; }
@@ -71,39 +71,12 @@
     background: var(--yellow); line-height: 1.4;
   }
 
-  /* phone mock */
   .phone {
-    width: 240px; margin: 0 auto; background: var(--ink); border-radius: 38px;
-    padding: 9px;
+    display: block; width: min(100%, 304px); margin: 0 auto;
+    background: var(--ink); border-radius: 16% / 7.5%; padding: 7px;
   }
-  .phone .screen {
-    background: var(--bg); border-radius: 30px; padding: 22px 16px 20px;
-    min-height: 380px;
-  }
-  .phone .status-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--sub); margin-bottom: 14px; }
-  .phone .date { font-size: 13px; color: var(--sub); }
-  .phone .hello { font-size: 17px; font-weight: 500; margin-bottom: 16px; }
-  .hero-card {
-    background: var(--mint); border-radius: 22px; padding: 18px 14px; text-align: center;
-  }
-  .hero-card .ringwrap { position: relative; width: 128px; height: 128px; margin: 0 auto 8px; }
-  .hero-card .ringwrap svg { width: 100%; height: 100%; }
-  .hero-card .ring-center {
-    position: absolute; inset: 0; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; line-height: 1.35;
-  }
-  .hero-card .ring-center .big { font-size: 19px; font-weight: 500; }
-  .hero-card .ring-center .small { font-size: 10px; color: var(--sub); }
-  .hero-card .cap { font-size: 11px; color: var(--sub); }
-  .mini-row {
-    display: flex; align-items: center; gap: 10px; background: var(--white);
-    border: 1px solid var(--line); border-radius: 16px; padding: 11px 13px; margin-top: 10px;
-    font-size: 12px; text-align: left;
-  }
-  .mini-row .dot { width: 28px; height: 28px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 11px; }
-  .mini-row .grow { flex: 1; }
-  .mini-row .sub2 { display: block; font-size: 10px; color: var(--sub); }
-  .mock-label { font-size: 11px; color: var(--sub); text-align: right; margin-top: 8px; }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 14% / 6.5%; }
+  .example-label { font-size: 11px; color: var(--sub); text-align: right; margin-top: 8px; }
 
   /* hero */
   .hero { padding: 36px 0 64px; }
@@ -175,36 +148,6 @@
   .feature h3 { margin-bottom: 12px; }
   .feature p { font-size: 15px; }
   .feature .phone { margin-top: 24px; }
-  .days { display: flex; justify-content: center; gap: 5px; margin-bottom: 14px; }
-  .days span {
-    width: 27px; height: 27px; border-radius: 50%; font-size: 12px;
-    display: inline-flex; align-items: center; justify-content: center;
-    background: var(--white);
-  }
-  .days span.on { background: var(--ink); color: var(--white); }
-  .dial { position: relative; width: 168px; height: 168px; margin: 0 auto; }
-  .dial svg { width: 100%; height: 100%; }
-  .dial .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.4; }
-  .dial .center .big { font-size: 21px; font-weight: 500; }
-  .dial .center .small { font-size: 11px; color: var(--sub); }
-  .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-  .app { border-radius: 16px; padding: 12px 6px; text-align: center; font-size: 12px; position: relative; }
-  .app i { display: block; width: 28px; height: 28px; border-radius: 9px; margin: 0 auto 6px; background: var(--white); }
-  .app.sel { outline: 2px solid var(--ink); outline-offset: -2px; }
-  .chips { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
-  .chips span { font-size: 12px; padding: 5px 12px; border-radius: 999px; background: var(--white); }
-  .chips span.on { background: var(--ink); color: var(--white); }
-  .start { display: block; text-align: center; background: var(--ink); color: var(--white); border-radius: 999px; padding: 11px; font-size: 14px; }
-  .bars { display: flex; align-items: flex-end; justify-content: space-between; height: 104px; gap: 8px; padding: 0 2px; }
-  .bars div { flex: 1; background: var(--ink); border-radius: 7px 7px 4px 4px; }
-  .bars-x { display: flex; justify-content: space-between; gap: 8px; padding: 8px 2px 0; font-size: 11px; color: var(--sub); }
-  .bars-x span { flex: 1; text-align: center; }
-  .seg { display: flex; background: var(--white); border-radius: 999px; padding: 4px; margin-bottom: 18px; font-size: 12px; }
-  .seg span { flex: 1; text-align: center; padding: 4px 0; border-radius: 999px; }
-  .seg span.on { background: var(--bg); border: 1px solid var(--line); }
-  .total-box { background: var(--mint); border-radius: 16px; padding: 14px; text-align: center; margin-bottom: 16px; }
-  .total-box .big { font-size: 22px; font-weight: 500; }
-  .total-box .small { font-size: 11px; color: var(--sub); display: block; }
 
   /* extras */
   .extras { display: grid; gap: 16px; margin-top: 32px; }
@@ -281,13 +224,6 @@
     transition-delay: var(--d, 0s);
   }
   .js .reveal.in { opacity: 1; transform: none; }
-  .js .bars div {
-    transform-origin: bottom;
-    transform: scaleY(0);
-    transition: transform 0.8s var(--ease-out);
-    transition-delay: var(--d, 0s);
-  }
-  .js .in .bars div { transform: scaleY(1); }
   .hero-visual { animation: hero-in 0.9s var(--ease-out) both; }
   @keyframes hero-in {
     from { opacity: 0; transform: translateY(16px); }
@@ -304,7 +240,6 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .js .reveal { opacity: 1; transform: none; transition: none; }
-    .js .bars div { transform: none; transition: none; }
     .hero-visual, .closing-card .mascot { animation: none; }
     .scene, .extra, .feature { transition: none; }
   }
@@ -377,37 +312,10 @@
       </div>
 
       <div class="hero-visual">
-        <div class="phone">
-          <div class="screen">
-            <div class="status-row"><span>21:40</span><span>ホーム</span></div>
-            <div class="date">11月13日（金）</div>
-            <div class="hello">今日のブロック</div>
-            <div class="hero-card">
-              <div class="ringwrap">
-                <svg viewBox="0 0 128 128" aria-hidden="true">
-                  <circle cx="64" cy="64" r="52" fill="none" stroke="#FFFFFF" stroke-width="13"/>
-                  <circle cx="64" cy="64" r="52" fill="none" stroke="#1D1D1F" stroke-width="13" stroke-linecap="round"
-                    stroke-dasharray="228.7 326.7" transform="rotate(-90 64 64)"/>
-                  <circle cx="14.5" cy="80.1" r="7.5" fill="#A8D8C8" stroke="#1D1D1F" stroke-width="2.5"/>
-                </svg>
-                <div class="ring-center">
-                  <span class="big">1時間24分</span>
-                  <span class="small">目標 2時間</span>
-                </div>
-              </div>
-              <div class="cap">今日は目標の 70% まで進んでいます</div>
-            </div>
-            <div class="mini-row">
-              <span class="dot" style="background: var(--lavender);">済</span>
-              <span class="grow">ブロックは正常です<span class="sub2">点検で問題は見つかりませんでした</span></span>
-            </div>
-            <div class="mini-row">
-              <span class="dot" style="background: var(--yellow);">次</span>
-              <span class="grow">23:00 から夜の予定<span class="sub2">SNS・動画をブロックします</span></span>
-            </div>
-          </div>
-        </div>
-        <p class="hero-caption">この時間は、SNS と動画アプリがブロック中です（画面はイメージです）。</p>
+        <a class="phone" href="images/shieldapp/home.webp">
+          <img src="images/shieldapp/home.webp" width="1206" height="2622" alt="今日の利用時間を昨日と先週の同じ曜日と比べられるホーム画面を拡大">
+        </a>
+        <p class="hero-caption">画面の数値は一例です。</p>
       </div>
     </div>
   </section>
@@ -501,35 +409,12 @@
       <div class="feature" style="background: var(--lavender);">
         <span class="num">1</span>
         <h3>予定ブロック</h3>
-        <p>曜日と時間帯を決めて、ブロックを予約します。開始と終了の時刻は、円形のダイヤルを回して選択します。</p>
+        <p>曜日と時間帯を決めて、ブロックを予約します。開始と終了の時刻は、時間軸の上で調整できます。</p>
         <p>毎日の寝る前や平日の勉強の時間など、決まった時間にアプリが開かない状態を作ることができます。</p>
-        <div class="phone">
-          <div class="screen">
-            <div class="status-row"><span>18:20</span><span>予定を編集</span></div>
-            <div class="days">
-              <span class="on">月</span><span class="on">火</span><span class="on">水</span><span class="on">木</span><span class="on">金</span><span>土</span><span>日</span>
-            </div>
-            <div class="dial">
-              <svg viewBox="0 0 200 200" aria-hidden="true">
-                <circle cx="100" cy="100" r="80" fill="none" stroke="#F1F1EC" stroke-width="18"/>
-                <circle cx="100" cy="100" r="80" fill="none" stroke="#1D1D1F" stroke-width="18"
-                  stroke-dasharray="157.1 345.6" transform="rotate(247.5 100 100)"/>
-                <circle cx="69.4" cy="26.1" r="11" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3"/>
-                <circle cx="180" cy="100" r="11" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="3"/>
-              </svg>
-              <div class="center">
-                <span class="small">開始</span>
-                <span class="big">22:30</span>
-                <span class="small">終了 6:00</span>
-              </div>
-            </div>
-            <div class="mini-row">
-              <span class="dot" style="background: var(--mint);">対</span>
-              <span class="grow">SNS・動画<span class="sub2">対象のアプリ 6件</span></span>
-            </div>
-          </div>
-        </div>
-        <p class="mock-label">画面はイメージです</p>
+        <a class="phone" href="images/shieldapp/schedule.webp">
+          <img src="images/shieldapp/schedule.webp" width="1206" height="2622" loading="lazy" alt="曜日と時間帯を選ぶ予定の編集画面を拡大">
+        </a>
+        <p class="example-label">画面の数値は一例です。</p>
       </div>
 
       <div class="feature" style="background: var(--mint);">
@@ -537,23 +422,10 @@
         <h3>クイックブロック</h3>
         <p>今すぐ集中したいときに使用する機能です。止めるアプリと時間を選択すると、その場でブロックが始まります。</p>
         <p>コントロールセンターからも開始できるため、アプリを開く手間はかかりません。</p>
-        <div class="phone">
-          <div class="screen">
-            <div class="status-row"><span>15:05</span><span>クイックブロック</span></div>
-            <div class="apps">
-              <div class="app sel" style="background: var(--lavender);"><i></i>SNS</div>
-              <div class="app sel" style="background: var(--peach);"><i></i>動画</div>
-              <div class="app" style="background: var(--sky);"><i></i>ゲーム</div>
-            </div>
-            <div class="chips"><span>15分</span><span class="on">30分</span><span>1時間</span><span>2時間</span></div>
-            <span class="start">ブロックを開始</span>
-            <div class="mini-row">
-              <span class="dot" style="background: var(--yellow);">休</span>
-              <span class="grow">25分ブロック＋5分休憩<span class="sub2">区切りを入れることもできます</span></span>
-            </div>
-          </div>
-        </div>
-        <p class="mock-label">画面はイメージです</p>
+        <a class="phone" href="images/shieldapp/quick.webp">
+          <img src="images/shieldapp/quick.webp" width="1206" height="2622" loading="lazy" alt="ブロックする時間を選ぶクイックブロックの画面を拡大">
+        </a>
+        <p class="example-label">画面の数値は一例です。</p>
       </div>
 
       <div class="feature" style="background: var(--yellow);">
@@ -561,21 +433,10 @@
         <h3>記録とふりかえり</h3>
         <p>ブロックした時間は、記録に残ります。記録は週や月のグラフで確認できます。</p>
         <p>自分がどの曜日にどれだけの時間を作ったかが、グラフで分かります。</p>
-        <div class="phone">
-          <div class="screen">
-            <div class="status-row"><span>22:10</span><span>ふりかえり</span></div>
-            <div class="total-box">
-              <span class="small">今週ブロックした時間</span>
-              <span class="big">9時間40分</span>
-            </div>
-            <div class="seg"><span class="on">週</span><span>月</span></div>
-            <div class="bars" aria-hidden="true">
-              <div style="height: 55%"></div><div style="height: 70%"></div><div style="height: 40%"></div><div style="height: 80%"></div><div style="height: 60%"></div><div style="height: 95%"></div><div style="height: 75%"></div>
-            </div>
-            <div class="bars-x"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span></div>
-          </div>
-        </div>
-        <p class="mock-label">画面はイメージです</p>
+        <a class="phone" href="images/shieldapp/review.webp">
+          <img src="images/shieldapp/review.webp" width="1206" height="1816" loading="lazy" alt="デトックスの記録をグラフで見るふりかえり画面を拡大">
+        </a>
+        <p class="example-label">画面の数値は一例です。</p>
       </div>
     </div>
   </section>
@@ -696,11 +557,6 @@
     targets.forEach(function (el, i) {
       el.classList.add('reveal');
       el.style.setProperty('--d', (i % 4) * 0.08 + 's');
-    });
-    document.querySelectorAll('.bars').forEach(function (bars) {
-      Array.prototype.forEach.call(bars.children, function (bar, i) {
-        bar.style.setProperty('--d', i * 0.07 + 's');
-      });
     });
     if (!('IntersectionObserver' in window)) {
       targets.forEach(function (el) { el.classList.add('in'); });
